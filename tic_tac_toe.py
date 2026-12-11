@@ -26,10 +26,11 @@ winning_lines = [
     [2, 4, 6]
 ]
 
-#AQUI!
 def check_winner(board, player):
-    # your code here
-
+    for line in winning_lines:
+        if all(board[i] == player for i in line):
+            return True
+    return False
 
 # Tic-tac-toe game
 if __name__ == "__main__":
@@ -62,4 +63,11 @@ if __name__ == "__main__":
         else:
             current_player = player1
 
-    print("Welcome to a new round of Tic-Tac-Toe!")
+        if check_winner(board, player1):
+            print("Player 1 wins!")
+            break
+        elif check_winner(board, player2):
+            print("Player 2 wins!")
+            break   
+
+    print("You can start a new round of Tic-Tac-Toe!")
